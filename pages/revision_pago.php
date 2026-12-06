@@ -17,7 +17,7 @@
 <body class="bg-base-200 font-[family-name:Inter,sans-serif]">
     <div class="app-navbar navbar bg-base-100">
         <div class="navbar-start"><a class="btn btn-ghost text-xl" href="../index.php">DepartamentosGPT</a></div>
-        <div class="navbar-end"><a href="./detalle_contrato_gestion.php" class="btn btn-ghost">Volver al contrato</a></div>
+        <div class="navbar-end"><a href="./contratos/gestion_contratos.php" class="btn btn-ghost">Volver al contrato</a></div>
     </div>
 
     <main class="flex min-h-[90vh] flex-col bg-base-200">
@@ -27,7 +27,7 @@
                     <div class="mx-auto flex min-h-[80vh] w-full max-w-5xl flex-col px-6 pb-8">
                         <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-8 py-12">
                             <div class="space-y-4">
-                                <a href="./detalle_contrato_gestion.php" class="link link-hover text-sm">← Detalle del contrato</a>
+                                <a href="./contratos/gestion_contratos.php" class="link link-hover text-sm">← Detalle del contrato</a>
                                 <span class="badge badge-ghost">Paso 1 de 2</span>
                                 <h1 class="text-4xl tracking-tight sm:text-6xl">Revisar pago de noviembre</h1>
                                 <p class="text-base leading-7 text-base-content/60">Contrato DEP-2026-001 · Transferencia de Ana Torres.</p>
@@ -46,7 +46,7 @@
                             <div class="flex w-full flex-col gap-3">
                                 <div class="aura aura-silver"><a href="#revision-paso-2" class="btn btn-primary btn-lg w-full">Continuar</a></div>
                                 <div class="divider my-1 text-sm text-base-content/50">O</div>
-                                <a href="./detalle_contrato_gestion.php" class="btn btn-secondary btn-lg w-full">Cancelar</a>
+                                <a href="./contratos/gestion_contratos.php" class="btn btn-secondary btn-lg w-full">Cancelar</a>
                             </div>
                         </div>
                     </div>

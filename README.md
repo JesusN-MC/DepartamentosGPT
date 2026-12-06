@@ -28,6 +28,10 @@ components/
   navbar.php               layout($pantalla, $raiz)
   rol.php                  exigir_rol($rol_minimo, $raiz), nombre_rol(), pagina_inicio()
   formulario_departamento.php  Formulario por pasos de nuevo y editar departamento
+  formulario_contrato.php  Formulario por pasos de nuevo y editar contrato
+  selector_buscador.php    Select con buscador (lo usa el formulario de contrato)
+  fechas.php               nombre_periodo(), fecha_larga(), fecha_abreviada()
+  estado_contrato.php      etiqueta_estado_contrato(), clase_estado_contrato()
   alertas.php              guardar_alerta(), mostrar_alerta(), mensaje_de_excepcion()
 controllers/
   validar_login.php        Login con Google (no se modifica)
@@ -35,7 +39,7 @@ controllers/
   usuarios/                listar, cambiar_rol, cambiar_estado, eliminar
   departamentos/           listar, detalle, guardar, actualizar, eliminar, imágenes
   mantenimientos/          listar, detalle, guardar, actualizar, eliminar
-  contratos/               listar, opciones, leer_formulario, guardar
+  contratos/               listar, opciones, detalle, leer_formulario, subir_archivo, guardar, actualizar, cancelar
 database/schema.sql        Tablas y procedimientos de auth y usuarios
 database/departamentos.sql Procedimientos del módulo de departamentos
 database/mantenimientos.sql Procedimientos del módulo de mantenimientos
@@ -45,7 +49,7 @@ pages/                     Vistas
   usuarios/                Vistas del módulo de usuarios
   departamentos/           Vistas de gestión de departamentos
   mantenimientos/          Formularios de registrar y actualizar mantenimiento
-  contratos/               Lista y alta de contratos
+  contratos/               Lista, alta, detalle, edición y cancelación de contratos
 ```
 
 Cada módulo nuevo se crea como `controllers/<modulo>/`, `pages/<modulo>/` y `assets/js/tabla_<modulo>.js`.
@@ -80,6 +84,11 @@ Se registran desde el detalle de gestión de un departamento. Un mantenimiento p
 
 ## Contratos
 
-Por ahora funcionan la lista y el alta (con sus rentas mensuales y archivo opcional). Lo que falta y cómo hacerlo está en `docs/GUIA_NUEVO_MODULO.md`.
+Funcionan, para arrendador y administrador, la lista, el alta, el detalle (con calendario de rentas y mantenimientos del departamento), la edición y la cancelación. Lo que falta (pagos, vistas del cliente y dashboard) y cómo hacerlo está en `docs/GUIA_NUEVO_MODULO.md`.
+
+- **El folio no se captura.** Lo genera la base de datos con el formato `DEP-AAAA-NNN` y no se puede modificar.
+- **La renta y el depósito son los del departamento por defecto.** El formulario los llena al elegir el departamento y se pueden cambiar; si se dejan vacíos, la base usa los del departamento.
+- **La fecha de salida se calcula** con la fecha de inicio y la duración.
+- Departamento e inquilino se eligen con un selector con buscador (`components/selector_buscador.php`).
 
 Para continuar el trabajo con otra persona o con una IA, empieza por esa guía.

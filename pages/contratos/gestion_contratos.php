@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../components/rol.php';
 require_once __DIR__ . '/../../components/head.php';
 require_once __DIR__ . '/../../components/navbar.php';
 require_once __DIR__ . '/../../components/alertas.php';
+require_once __DIR__ . '/../../components/estado_contrato.php';
 
 // Solo arrendador (rol 2) y administrador (rol 3)
 exigir_rol(2, '../../');
@@ -41,7 +42,7 @@ encabezado('Gestión de contratos', '../../');
             <select class="select w-48" id="filtro-estado" aria-label="Filtrar por estado">
                 <option value="">Todos los estados</option>
                 <?php foreach (['borrador', 'pendiente_firma', 'vigente', 'vencido', 'terminado', 'cancelado'] as $estado): ?>
-                    <option value="<?= $estado ?>"><?= htmlspecialchars(ucfirst(str_replace('_', ' ', $estado))) ?></option>
+                    <option value="<?= $estado ?>"><?= htmlspecialchars(etiqueta_estado_contrato($estado)) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
@@ -65,10 +66,10 @@ encabezado('Gestión de contratos', '../../');
                             <td><?= htmlspecialchars($contrato['inquilino']) ?></td>
                             <td><?= date('d/m/Y', strtotime($contrato['fecha_inicio'])) ?> – <?= $contrato['fecha_salida'] ? date('d/m/Y', strtotime($contrato['fecha_salida'])) : 'Sin definir' ?></td>
                             <td>$<?= number_format((float) $contrato['renta_mensual']) ?> MXN</td>
-                            <td><span class="badge badge-soft <?= $contrato['estado'] === 'vigente' ? 'badge-success' : 'badge-warning' ?>"><?= htmlspecialchars(ucfirst(str_replace('_', ' ', $contrato['estado']))) ?></span></td>
+                            <td><span class="<?= clase_estado_contrato($contrato['estado']) ?>"><?= htmlspecialchars(etiqueta_estado_contrato($contrato['estado'])) ?></span></td>
                             <td class="text-right">
                                 <div class="tooltip tooltip-left" data-tip="Gestionar contrato">
-                                    <a class="inline-flex size-10 items-center justify-center text-base-content transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content" href="../detalle_contrato_gestion.php?id=<?= (int) $contrato['id'] ?>" aria-label="Gestionar contrato">
+                                    <a class="inline-flex size-10 items-center justify-center text-base-content transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content" href="./detalle_contrato_gestion.php?id=<?= (int) $contrato['id'] ?>" aria-label="Gestionar contrato">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
                                             <circle cx="12" cy="12" r="3" />

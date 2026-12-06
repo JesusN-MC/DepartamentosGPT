@@ -1,0 +1,7 @@
+Archivos a ELIMINAR del proyecto (ya existen en pages/contratos/):
+
+pages/detalle_contrato_gestion.php
+pages/editar_contrato.php
+pages/cancelar_contrato.php
+
+Base de datos: volver a importar database/contratos.sql (se puede ejecutar varias veces).

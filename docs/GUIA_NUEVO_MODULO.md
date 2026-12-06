@@ -248,26 +248,17 @@ Se entrega un zip con solo los archivos nuevos y los que reemplazan, con las mis
 | Usuarios | `pages/usuarios/`, `controllers/usuarios/`, `assets/js/tabla_usuarios.js` |
 | Departamentos | `pages/departamentos/`, `pages/departamentos.php`, `pages/detalle_depa.php`, `controllers/departamentos/`, `database/departamentos.sql` |
 | Mantenimientos | `pages/mantenimientos/`, `controllers/mantenimientos/`, `database/mantenimientos.sql` |
-| Contratos (parte 1) | `pages/contratos/gestion_contratos.php`, `pages/contratos/nuevo_contrato.php`, `controllers/contratos/` (`listar`, `opciones`, `leer_formulario`, `guardar`), `database/contratos.sql` (`consultar_contratos`, `consultar_inquilinos`, `insertar_contrato`) |
+| Contratos (arrendador y administrador) | `pages/contratos/` (`gestion_contratos`, `nuevo_contrato`, `editar_contrato`, `detalle_contrato_gestion`, `cancelar_contrato`), `controllers/contratos/` (`listar`, `opciones`, `detalle`, `leer_formulario`, `subir_archivo`, `guardar`, `actualizar`, `cancelar`), `components/formulario_contrato.php`, `components/selector_buscador.php`, `database/contratos.sql` |
 
 Orden de importación de SQL: `schema.sql`, `departamentos.sql`, `mantenimientos.sql`, `contratos.sql`.
 
-Detalles del alta de contrato: genera una renta por mes (`rentas.periodo` con formato `AAAA-MM`, estado `pendiente`); si no se indica la fecha de salida la calcula; solo permite inquilinos con rol 1 activos; no permite dos contratos vigentes en el mismo departamento; el archivo opcional se guarda en `assets/uploads/contratos/`. Un contrato vigente pone el departamento en "En renta" (se calcula en `buscar_departamento` y `consultar_departamentos`).
+Detalles del contrato: el folio (`DEP-AAAA-NNN`) y la fecha de salida los calcula la base y no se capturan; la renta y el depósito vacíos toman los del departamento; un contrato cancelado no se edita; con pagos registrados no se puede cambiar departamento, inquilino ni fecha de inicio; al cambiar la duración se agregan o quitan rentas al final; una renta pendiente con el día de pago vencido se muestra como `vencido` (se calcula en `consultar_rentas_contrato`). El alta genera una renta por mes (`rentas.periodo` con formato `AAAA-MM`, estado `pendiente`); si no se indica la fecha de salida la calcula; solo permite inquilinos con rol 1 activos; no permite dos contratos vigentes en el mismo departamento; el archivo opcional se guarda en `assets/uploads/contratos/`. Un contrato vigente pone el departamento en "En renta" (se calcula en `buscar_departamento` y `consultar_departamentos`).
 
 ## Falta, en este orden
 
-### A. Contratos, parte 2 (arrendador y administrador)
+### A. Contratos, parte 2 (hecho)
 
-Páginas por convertir (todavía en `pages/` con datos de ejemplo): `detalle_contrato_gestion.php`, `editar_contrato.php`, `cancelar_contrato.php`. Moverlas a `pages/contratos/` y actualizar los enlaces (`gestion_contratos.php` ya enlaza a `../detalle_contrato_gestion.php?id=`; al mover la página cambiarlo a `./detalle_contrato_gestion.php?id=`).
-
-Procedimientos a crear en `database/contratos.sql` (todos con `validar_rol(..., 2)`):
-- `buscar_contrato(p_id_usuario_sesion, p_id)`: el contrato con departamento e inquilino.
-- `consultar_rentas_contrato(p_id_usuario_sesion, p_id_contrato)`: sus rentas y el estado del pago de cada una.
-- `actualizar_contrato(...)`: mismos campos del alta. No cambiar el folio si ya hay pagos. Si el estado nuevo es `vigente`, aplicar la misma regla de un solo contrato vigente por departamento. Si cambia `cantidad_meses` o `fecha_inicio`, regenerar solo las rentas pendientes.
-- `cancelar_contrato(p_id_usuario_sesion, p_id, p_observaciones)`: pone el estado `cancelado` y agrega el motivo a las observaciones, sin borrar rentas ni pagos (así lo dice la página de cancelar).
-- Reutilizar `consultar_departamentos` y `consultar_inquilinos` para los selects del formulario de edición. Al editar, el departamento actual puede ser uno que ya está en renta.
-
-Controladores nuevos: `detalle.php`, `actualizar.php`, `cancelar.php`. El formulario de edición tiene el mismo HTML que el de alta con valores precargados; usar el script de reemplazo (sección 4) sobre `editar_contrato.php`. `cancelar_contrato.php` tiene dos pasos y debe enviar `id` y `observaciones`. Fechas de la base (`Y-m-d`) van tal cual en los `input type="date"`.
+Ver la tabla de arriba. Las páginas de pagos (`pago_renta_gestion.php`, `revision_pago.php`) todavía enlazan a la lista de contratos; al convertirlas deben recibir y devolver el `id` del contrato (`../contratos/detalle_contrato_gestion.php?id=`). El detalle del contrato enlaza a `pago_renta_gestion.php?id_renta=` y a `revision_pago.php?id_pago=`.
 
 ### B. Pagos de renta
 

@@ -23,7 +23,7 @@
                 <section id="pago-gestion-paso-1" class="carousel-item w-full shrink-0">
                     <div class="mx-auto flex min-h-[80vh] w-full max-w-5xl flex-col px-6 pb-8">
                         <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-8 py-12">
-                            <a href="./detalle_contrato_gestion.php" class="link link-hover text-sm">← Detalle del contrato</a>
+                            <a href="./contratos/gestion_contratos.php" class="link link-hover text-sm">← Detalle del contrato</a>
                             <div class="space-y-4">
                                 <h1 class="text-4xl tracking-tight sm:text-6xl">¿Qué renta vas a registrar?</h1>
                                 <p class="max-w-xl text-base leading-7 text-base-content/60">Contrato DEP-2026-001. Registra el pago total de $18,500 MXN; no se permiten pagos parciales.</p>
@@ -47,7 +47,7 @@
                             <div class="flex w-full max-w-xl flex-col gap-3">
                                 <div class="aura aura-silver"><a href="#pago-gestion-paso-2" class="btn btn-primary btn-lg w-full">Continuar</a></div>
                                 <div class="divider my-1 text-sm text-base-content/50">O</div>
-                                <a href="./detalle_contrato_gestion.php" class="btn btn-secondary btn-lg w-full">Cancelar</a>
+                                <a href="./contratos/gestion_contratos.php" class="btn btn-secondary btn-lg w-full">Cancelar</a>
                             </div>
                         </div>
                     </div>
