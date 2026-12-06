@@ -3,6 +3,8 @@
 // $titulo: titulo de la pagina (sin el nombre del proyecto)
 // $raiz: ruta para llegar a la carpeta principal del proyecto desde la pagina
 // $con_google: true solo en las paginas que muestran el boton de Google
+require_once __DIR__ . '/csrf.php';
+
 function encabezado(string $titulo, string $raiz = '../', bool $con_google = false): void
 {
     // La sesion debe iniciarse antes de imprimir HTML
@@ -34,6 +36,9 @@ function encabezado(string $titulo, string $raiz = '../', bool $con_google = fal
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="' . $raiz . 'assets/css/style.css?v=20261115-3">
+    <!-- Token CSRF: lo copia a los formularios POST assets/js/csrf.js -->
+    <meta name="csrf" content="' . token_csrf() . '">
+    <script src="' . $raiz . 'assets/js/csrf.js" defer></script>
 </head>
 ';
 }
