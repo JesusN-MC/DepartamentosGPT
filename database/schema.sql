@@ -16,11 +16,6 @@ CREATE TABLE departamentos (
     deposito DECIMAL(10,2) UNSIGNED NOT NULL,
     fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     contacto VARCHAR(100) NOT NULL,
-    estado ENUM(
-        'Disponible',
-        'En renta',
-        'En Mantenimiento'
-    ) NOT NULL DEFAULT 'Disponible',
     PRIMARY KEY (id),
     KEY idx_departamentos_direccion (direccion)
 );

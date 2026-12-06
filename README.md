@@ -11,7 +11,7 @@
 1. Clona el repositorio en `htdocs/proyecto_departamentos` (el nombre de la carpeta debe ser ese por la URL de Google).
 2. Instala las dependencias con `composer install`.
 3. Copia `.env.example` como `.env` y escribe las credenciales de la base de datos y de Google.
-4. Importa en MySQL, en este orden, `database/schema.sql` (base, tablas y procedimientos de auth y usuarios), `database/departamentos.sql`, `database/mantenimientos.sql`, `database/contratos.sql`, `database/pagos.sql` y `database/contratos_cliente.sql`. Cada módulo nuevo agrega su propio archivo `.sql` en `database/`.
+4. Importa en MySQL, en este orden, `database/schema.sql` (base, tablas y procedimientos de auth y usuarios), `database/departamentos.sql`, `database/mantenimientos.sql`, `database/contratos.sql`, `database/pagos.sql`, `database/contratos_cliente.sql` y `database/dashboard.sql`. Cada módulo nuevo agrega su propio archivo `.sql` en `database/`.
 5. Inicia Apache y MySQL y abre el proyecto en el navegador.
 
 ## Estructura
@@ -45,6 +45,7 @@ database/departamentos.sql Procedimientos del módulo de departamentos
 database/mantenimientos.sql Procedimientos del módulo de mantenimientos
 database/contratos.sql     Procedimientos del módulo de contratos
 database/pagos.sql         Procedimientos del módulo de pagos de renta
+database/dashboard.sql     Procedimientos del dashboard
 database/contratos_cliente.sql  Procedimientos de "Mis contratos" del cliente
 docs/GUIA_NUEVO_MODULO.md  Proceso para convertir un módulo, estado y pendientes
 pages/                     Vistas
