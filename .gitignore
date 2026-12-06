@@ -8,3 +8,7 @@
 !/assets/uploads/departamentos/.gitkeep
 /assets/uploads/contratos/*
 !/assets/uploads/contratos/.gitkeep
+
+# Comprobantes de pago (privados: se sirven con controllers/pagos/ver_comprobante.php)
+/storage/pagos/*
+!/storage/pagos/.gitkeep

@@ -1,53 +1,88 @@
-<?php require_once __DIR__ . '/../components/rol.php'; exigir_rol(2); ?>
-<!DOCTYPE html>
-<html lang="es" data-theme="shadcn" class="scroll-pt-20">
+<?php
+require_once __DIR__ . '/../../components/rol.php';
+require_once __DIR__ . '/../../components/head.php';
+require_once __DIR__ . '/../../components/navbar.php';
+require_once __DIR__ . '/../../components/alertas.php';
+require_once __DIR__ . '/../../components/fechas.php';
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar pago de renta - DepartamentosGPT</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="../assets/css/style.css?v=20261117-static">
-</head>
+exigir_rol(2, '../../');
+
+// Carga el contrato en $contrato y sus rentas en $rentas
+$pagina_si_no_existe = '../contratos/gestion_contratos.php';
+$cargar_rentas = true;
+require_once __DIR__ . '/../../controllers/contratos/detalle.php';
+
+$url_detalle = '../contratos/detalle_contrato_gestion.php?id=' . (int) $contrato['id'];
+
+// Los pagos solo se registran en contratos vigentes o vencidos
+if (!in_array($contrato['estado'], ['vigente', 'vencido'], true)) {
+    guardar_alerta('error', 'Solo se pueden registrar pagos en contratos vigentes o vencidos.');
+    header('Location: ' . $url_detalle);
+    exit;
+}
+
+// Rentas que todavia se pueden pagar: sin pagar y sin un pago pendiente o aprobado
+$id_renta_elegida = (int) ($_GET['id_renta'] ?? 0);
+$rentas_pagables = [];
+
+foreach ($rentas as $renta) {
+    if ($renta['estado'] === 'completado' || in_array($renta['estado_pago'], ['pendiente', 'aprobado'], true)) {
+        continue;
+    }
+
+    $rentas_pagables[] = $renta;
+}
+
+if (!$rentas_pagables) {
+    guardar_alerta('info', 'Este contrato no tiene rentas por registrar.');
+    header('Location: ' . $url_detalle);
+    exit;
+}
+
+encabezado('Registrar pago de renta', '../../');
+?>
 
 <body class="bg-base-200 font-[family-name:Inter,sans-serif]">
-    <?php include '../components/navbar.php'; layout('r-2'); ?>
+    <?php
+    layout('r-2', '../../');
+    mostrar_alerta();
+    ?>
 
     <main class="flex h-[90vh] flex-col bg-base-200">
-        <form class="flex flex-1 flex-col">
+        <form action="../../controllers/pagos/registrar_gestion.php" method="post" enctype="multipart/form-data" class="flex flex-1 flex-col">
+            <input type="hidden" name="id_contrato" value="<?= (int) $contrato['id'] ?>">
+            <input type="hidden" name="monto" value="<?= number_format((float) $contrato['renta_mensual'], 2, '.', '') ?>">
             <div class="carousel carousel-horizontal carousel-start w-full scroll-smooth">
                 <section id="pago-gestion-paso-1" class="carousel-item w-full shrink-0">
                     <div class="mx-auto flex min-h-[80vh] w-full max-w-5xl flex-col px-6 pb-8">
                         <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-8 py-12">
-                            <a href="./contratos/gestion_contratos.php" class="link link-hover text-sm">← Detalle del contrato</a>
+                            <a href="<?= htmlspecialchars($url_detalle) ?>" class="link link-hover text-sm">← Detalle del contrato</a>
                             <div class="space-y-4">
                                 <h1 class="text-4xl tracking-tight sm:text-6xl">¿Qué renta vas a registrar?</h1>
-                                <p class="max-w-xl text-base leading-7 text-base-content/60">Contrato DEP-2026-001. Registra el pago total de $18,500 MXN; no se permiten pagos parciales.</p>
+                                <p class="max-w-xl text-base leading-7 text-base-content/60">Contrato <?= htmlspecialchars($contrato['folio']) ?>. Registra el pago total de $<?= number_format((float) $contrato['renta_mensual']) ?> MXN; no se permiten pagos parciales.</p>
                             </div>
                             <fieldset class="fieldset w-full max-w-xl gap-2">
                                 <label class="label" for="periodo">Periodo de renta</label>
                                 <select id="periodo" class="select select-lg w-full" name="id_renta" required>
                                     <option value="">Selecciona un periodo</option>
-                                    <option value="1">Enero 2026 · Vencida</option>
-                                    <option value="2">Febrero 2026 · Vencida</option>
-                                    <option value="3">Marzo 2026 · Vencida</option>
-                                    <option value="4">Abril 2026 · Vencida</option>
-                                    <option value="5">Mayo 2026 · Vencida</option>
-                                    <option value="6">Junio 2026 · Vencida</option>
-                                    <option value="7">Julio 2026 · Vencida</option>
-                                    <option value="8">Agosto 2026 · Vencida</option>
-                                    <option value="10">Octubre 2026 · Rechazada</option>
-                                    <option value="12">Diciembre 2026 · Pendiente</option>
+                                    <?php foreach ($rentas_pagables as $renta): ?>
+                                        <?php
+                                        if ($renta['estado_pago'] === 'rechazado') {
+                                            $situacion = 'Rechazada';
+                                        } elseif ($renta['estado'] === 'vencido') {
+                                            $situacion = 'Vencida';
+                                        } else {
+                                            $situacion = 'Pendiente';
+                                        }
+                                        ?>
+                                        <option value="<?= (int) $renta['id'] ?>" <?= (int) $renta['id'] === $id_renta_elegida ? 'selected' : '' ?>><?= nombre_periodo($renta['periodo']) ?> <?= substr($renta['periodo'], 0, 4) ?> · <?= $situacion ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </fieldset>
                             <div class="flex w-full max-w-xl flex-col gap-3">
                                 <div class="aura aura-silver"><a href="#pago-gestion-paso-2" class="btn btn-primary btn-lg w-full">Continuar</a></div>
                                 <div class="divider my-1 text-sm text-base-content/50">O</div>
-                                <a href="./contratos/gestion_contratos.php" class="btn btn-secondary btn-lg w-full">Cancelar</a>
+                                <a href="<?= htmlspecialchars($url_detalle) ?>" class="btn btn-secondary btn-lg w-full">Cancelar</a>
                             </div>
                         </div>
                     </div>
@@ -62,7 +97,7 @@
                             </div>
                             <fieldset class="fieldset w-full max-w-xl gap-2">
                                 <label class="label" for="fecha-pago">Fecha de pago</label>
-                                <input id="fecha-pago" class="input input-lg w-full" type="date" name="fecha_pago" required>
+                                <input id="fecha-pago" class="input input-lg w-full" type="date" name="fecha_pago" max="<?= date('Y-m-d') ?>" required>
                             </fieldset>
                             <div class="flex w-full max-w-xl flex-col gap-3">
                                 <div class="aura aura-silver"><a href="#pago-gestion-paso-3" class="btn btn-primary btn-lg w-full">Continuar</a></div>
@@ -129,7 +164,7 @@
                                 <input id="comprobante" class="file-input file-input-lg w-full" type="file" name="comprobante" accept=".pdf,.jpg,.jpeg,.png">
                             </fieldset>
                             <div class="flex w-full max-w-xl flex-col gap-3">
-                                <div class="aura aura-silver"><button type="button" class="btn btn-primary btn-lg w-full">
+                                <div class="aura aura-silver"><button type="submit" class="btn btn-primary btn-lg w-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect width="20" height="14" x="2" y="5" rx="2" />
                                         <path d="M2 10h20" />

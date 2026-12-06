@@ -78,7 +78,7 @@ function layout(string $pantalla, string $raiz = '../'): void
         echo $inicio . '
             <nav class="app-nav" aria-label="Navegación principal">
                 ' . enlace_navbar($raiz, 'departamentos.php', 'Departamentos', ['departamentos.php', 'detalle_depa.php']) . '
-                ' . enlace_navbar($raiz, 'contratos.php', 'Contratos', ['contratos.php', 'detalle_contrato.php']) . '
+                ' . enlace_navbar($raiz, 'contratos/mis_contratos.php', 'Contratos', ['mis_contratos.php', 'detalle_contrato.php', 'pago_renta.php']) . '
             </nav>
             <div class="navbar-end">' . boton_cerrar_sesion($raiz) . '</div>
         </div>

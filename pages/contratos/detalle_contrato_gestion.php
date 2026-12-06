@@ -153,9 +153,11 @@ encabezado('Gestión del contrato ' . $contrato['folio'], '../../');
 
                                     if ($renta['estado'] === 'completado') {
                                         $badge = '<span class="badge badge-soft badge-success">Completada</span>';
+                                    } elseif ($renta['estado_contrato'] === 'cancelado' && $renta['estado_pago'] !== 'pendiente') {
+                                        $badge = '<span class="badge badge-soft badge-ghost">Cancelada</span>';
                                     } elseif ($renta['estado_pago'] === 'pendiente') {
                                         $badge = '<span class="badge badge-soft badge-info">Pago en revisión</span>';
-                                        $enlace = '<a href="../revision_pago.php?id_pago=' . (int) $renta['id_pago'] . '" class="btn btn-ghost btn-sm whitespace-nowrap">Revisar pago</a>';
+                                        $enlace = '<a href="../pagos/revision_pago.php?id_pago=' . (int) $renta['id_pago'] . '" class="btn btn-ghost btn-sm whitespace-nowrap">Revisar pago</a>';
                                     } else {
                                         if ($renta['estado_pago'] === 'rechazado') {
                                             $badge = '<span class="badge badge-soft badge-error">Pago rechazado</span>';
@@ -166,7 +168,7 @@ encabezado('Gestión del contrato ' . $contrato['folio'], '../../');
                                             $badge = '<span class="badge badge-soft badge-warning">Pendiente</span>';
                                         }
 
-                                        $enlace = '<a href="../pago_renta_gestion.php?id_renta=' . (int) $renta['id'] . '" class="btn btn-ghost btn-sm whitespace-nowrap">' . $icono_pago . 'Registrar pago</a>';
+                                        $enlace = '<a href="../pagos/pago_renta_gestion.php?id=' . (int) $contrato['id'] . '&id_renta=' . (int) $renta['id'] . '" class="btn btn-ghost btn-sm whitespace-nowrap">' . $icono_pago . 'Registrar pago</a>';
                                     }
                                     ?>
                                     <tr>

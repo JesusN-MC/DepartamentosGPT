@@ -1,6 +1,7 @@
 -- ---------------------------------------------------------------
 -- Modulo contratos (arrendador y administrador)
 -- Ejecutar despues de schema.sql, departamentos.sql y mantenimientos.sql.
+-- Usa actualizar_estados_contratos, que se crea en pagos.sql (se resuelve al ejecutar, no al importar).
 -- Se puede volver a ejecutar sin problema.
 -- Al crear un contrato se generan sus rentas mensuales (una por mes).
 -- Un contrato vigente pone el departamento en estado "En renta".
@@ -19,6 +20,7 @@ CREATE PROCEDURE consultar_contratos(
 )
 BEGIN
     CALL validar_rol(p_id_usuario_sesion, 2);
+    CALL actualizar_estados_contratos();
 
     SELECT
         c.id,
@@ -247,6 +249,7 @@ CREATE PROCEDURE buscar_contrato(
 )
 BEGIN
     CALL validar_rol(p_id_usuario_sesion, 2);
+    CALL actualizar_estados_contratos();
 
     SELECT
         c.id,
@@ -281,7 +284,8 @@ END$$
 
 
 -- 8. Consultar las rentas de un contrato con el estado de su ultimo pago
---    Una renta pendiente cuyo dia de pago ya paso se muestra como "vencido".
+--    Una renta pendiente cuyo dia de pago ya paso se muestra como "vencido",
+--    salvo en contratos cancelados (ahi nunca se marca como vencida).
 DROP PROCEDURE IF EXISTS consultar_rentas_contrato$$
 CREATE PROCEDURE consultar_rentas_contrato(
     IN p_id_usuario_sesion INT UNSIGNED,
@@ -296,8 +300,10 @@ BEGIN
         t.periodo,
         t.fecha_limite,
         t.importe,
+        t.estado_contrato,
         CASE
-            WHEN t.estado_registrado = 'pendiente' AND CURDATE() > t.fecha_limite THEN 'vencido'
+            WHEN t.estado_registrado = 'pendiente' AND t.estado_contrato <> 'cancelado'
+                AND CURDATE() > t.fecha_limite THEN 'vencido'
             ELSE t.estado_registrado
         END AS estado,
         t.id_pago,
@@ -310,6 +316,7 @@ BEGIN
             r.periodo,
             r.estado AS estado_registrado,
             c.renta_mensual AS importe,
+            c.estado AS estado_contrato,
             DATE_ADD(
                 STR_TO_DATE(CONCAT(r.periodo, '-01'), '%Y-%m-%d'),
                 INTERVAL LEAST(
