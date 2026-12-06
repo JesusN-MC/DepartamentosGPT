@@ -1,0 +1,10 @@
+/vendor/
+
+.env
+.env.*
+!.env.example
+# Imagenes subidas por los usuarios
+/assets/uploads/departamentos/*
+!/assets/uploads/departamentos/.gitkeep
+/assets/uploads/contratos/*
+!/assets/uploads/contratos/.gitkeep
